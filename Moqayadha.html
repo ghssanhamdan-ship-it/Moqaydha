@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moqayadha</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EEDC;--card:#FFFDF7;--ink:#243024;--green:#1F4D36;--title:#1F4D36;--brown:#7A4E2D;--accent:#7A4E2D;--tan:#CDA370;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#132018;--card:#1E2F23;--ink:#EDF1E4;--title:#B9D8A8;--accent:#E0B98A;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#132018;--card:#1E2F23;--ink:#EDF1E4;--title:#B9D8A8;--accent:#E0B98A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Poppins,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 100px;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h1,h2{color:var(--title);margin:6px 0 12px}h1{font-size:23px}h2{font-size:17px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0;cursor:pointer;text-align:left;border:0;color:inherit;font:inherit}
+.pic{font-size:54px;text-align:center;background:var(--bg);border-radius:12px;padding:8px}
+.hero{background:var(--green);color:#FFFDF7}
+button{font:500 14px Poppins,sans-serif;cursor:pointer}
+.btn{width:100%;border:0;border-radius:30px;padding:12px;background:#1F4D36;color:#FFFDF7;margin-top:8px;border:1px solid var(--tan)}
+.btn.b{background:#7A4E2D}
+input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid var(--tan);background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+small{color:var(--accent)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:110px;background:none;border:0;color:var(--ink);font-size:11px;border-radius:12px;padding:6px}
+nav span{display:block;font-size:20px}nav .on{background:#1F4D36;color:#FFFDF7}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:448px;margin:auto;background:#7A4E2D;color:#FFFDF7;padding:12px;border-radius:14px;text-align:center;display:none}
+.card{box-shadow:0 4px 14px #1f4d3618}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#1F4D36,#3F6E45);padding:20px}
+.pts{background:#7A4E2D;border-radius:16px;padding:8px 14px;text-align:center;font-size:24px;font-weight:700}.pts span{display:block;font-size:11px;font-weight:400}
+.cats button{overflow-wrap:anywhere}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cats button{background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:10px 4px;font-size:11px}.cats span{display:block;font-size:28px}
+.cats .on{border-color:var(--tan);background:#1F4D36;color:#FFFDF7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{border:1px solid var(--tan);border-radius:20px;padding:6px 14px;background:var(--card);color:var(--ink)}.chips .on{background:#7A4E2D;color:#FFFDF7}
+.price{font-weight:700;font-size:17px;color:var(--title);margin-top:6px}.pic.big{font-size:100px;padding:24px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}.brand h1{margin:0}.logo{width:56px;height:56px;flex:none}
+.msgbtn{margin:0 0 12px;background:#7A4E2D}
+.row{display:block;width:100%;text-align:left;border:0;color:var(--ink)}
+.thread{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;margin:12px 0}
+.bubble{align-self:flex-end;max-width:80%;background:#1F4D36;color:#FFFDF7;padding:10px 14px;border-radius:18px 18px 4px 18px;overflow-wrap:anywhere}.bubble span{display:block;font-size:10px;opacity:.7;text-align:right}
+.send{display:flex;gap:8px;align-items:center}.send input{margin:0}.send .btn{width:auto;margin:0;padding:11px 20px}
+.splash{background:linear-gradient(#154534,#0d3023);color:#FBF5E6;border-radius:28px;text-align:center;padding:90px 24px 40px;min-height:75vh}.splash .logo{width:130px;height:130px;filter:drop-shadow(0 8px 12px #0007)}.splash h1{color:#FBF5E6;font-size:38px;margin:20px 0 0}.splash .btn{margin-top:130px;background:#E8C987;color:#143C2E}
+.intro{text-align:center;padding-top:10px}.art{width:270px;height:270px;margin:35px auto;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:56px;white-space:nowrap}.dots{display:flex;gap:8px;justify-content:center;margin:35px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--tan);opacity:.4}.dots .on{opacity:1}main>button:not([class]){border:0;border-radius:20px;padding:7px 16px;margin-bottom:12px;background:var(--card);color:var(--title)}
+.member{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--tan);padding:10px 0;color:var(--ink);text-align:left}.member span{font-size:26px}.member div{flex:1}.member small{display:block}.member em{font-style:normal;background:#1F4D36;color:#FFFDF7;border-radius:20px;padding:5px 14px}
+.langbar{text-align:end;margin-bottom:8px}.lang{background:var(--card);color:var(--title);border:1px solid var(--tan);border-radius:20px;padding:5px 14px;font-size:12px}
+[dir=rtl] body{font-family:Cairo,Poppins,sans-serif}[dir=rtl] .grid .card,[dir=rtl] .row,[dir=rtl] .member{text-align:right}
+.howbtn{margin:0 0 12px;background:#7A4E2D}.step{display:flex;gap:12px}.step i{flex:none;width:34px;height:34px;border-radius:50%;background:#1F4D36;color:#FFFDF7;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}.step p{margin:2px 0}
+.skip{background:none;border:0;color:var(--ink);margin-top:12px}
+</style></head><body>
+<main id="app"></main><div id="msg" role="status"></div><nav id="nav"></nav>
+<script>
+const CATS={Cars:['🚗',['Sedans','SUVs']],Electronics:['📱',['iPhones','Android','Huawei','iPads','PC','Laptops','Monitors','Computer accessories','TVs','Audio']],'Home appliances':['🧺',['Washing machines','Fridges','Small appliances']],'Video games':['🎮',['PlayStation 5','PlayStation 4','Games discs']],'Toys and games':['🧸',['Toys','Board games']],'Sports equipment':['⚽',['Balls','Fitness','Bikes']],Clothing:['👕',['Clothes','Bags','Shoes']],Animals:['🐾',['Cats','Birds','Fish','Livestock']],Books:['📚',['Study books','Novels','Children’s books']],'Home items':['🏠',['Furniture','Kitchen','Decor','Hobbies']]};
+const NOTES={Cars:'Check the car and complete ownership transfer through official procedures.',Animals:'Only legally owned pets and livestock are allowed. No protected wildlife. Check health records and make sure the new owner can care for the animal.'};
+let cat='',sub='',chats={};
+const ARROW=c=>`<path d="M25 46A26 26 0 0 1 66 29" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/><path d="M76 20L78 47 52 41Z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`;
+const LOGO=`<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="25" fill="#154534"/>${ARROW('#FBF5E6')}<g transform="rotate(180 50 50)">${ARROW('#E8C987')}</g></svg>`;
+const INTRO=[['📱 🔄 🚲','Swap, buy or redeem','Three ways to get the items you need.'],['💬 🛡️ ⭐','Chat and rate','Message owners, report problems and rate users after an exchange.'],['📦 🎧 🌿','Give items a new life','Something you no longer use may help someone else.']];
+function welcome(k){$('#nav').style.display='none';if(k<0)return show(`<div class="splash">${LOGO}<h1>Moqayadha</h1><p>Swap it. Buy it. Redeem it.</p><button class="btn" onclick="welcome(0)">Get started</button></div>`);const [a,t,s]=INTRO[k];show(`<div class="intro"><small>${k+1}/3</small><div class="art">${a}</div><h1>${t}</h1><p>${s}</p><div class="dots">${[0,1,2].map(n=>`<i class="${n==k?'on':''}"></i>`).join('')}</div><button class="btn" onclick="${k<2?`welcome(${k+1})`:'start()'}">${k<2?'Next':'Start now'}</button><button class="skip" onclick="start()">Skip</button></div>`)}
+function start(){$('#nav').style.display='';go('home')}
+let items=[['Android phone','📱',60,'Nizwa','Sara','Electronics','Android'],['Laptop','💻',120,'Muscat','Ahmed','Electronics','Laptops'],['Smart TV','📺',75,'Sohar','Salim','Electronics','TVs'],['Headphones','🎧',15,'Nizwa','Maryam','Electronics','Audio'],['Programming textbook','📘',5,'Nizwa','Noor','Books','Study books'],['Novel collection','📚',8,'Muscat','Huda','Books','Novels'],['Story books','📖',4,'Sohar','Ali','Books','Children’s books'],['Office chair','🪑',18,'Muscat','Khalid','Home items','Furniture'],['Cooking pot set','🍲',12,'Nizwa','Fatma','Home items','Kitchen'],['Table lamp','💡',6,'Sohar','Aisha','Home items','Decor'],['Backpack','🎒',10,'Nizwa','Reem','Clothing','Bags'],['Sneakers','👟',14,'Muscat','Omar','Clothing','Shoes'],['Winter jacket','🧥',9,'Sohar','Mona','Clothing','Clothes'],['Building blocks','🧱',7,'Nizwa','Hamed','Toys and games','Toys'],['Board game','🎲',6,'Muscat','Said','Toys and games','Board games'],['Football','⚽',5,'Sohar','Yousef','Sports equipment','Balls'],['Painting set','🎨',8,'Nizwa','Layla','Home items','Hobbies'],['Family sedan','🚗',2500,'Muscat','Nasser','Cars','Sedans'],['Used SUV','🚙',4200,'Nizwa','Hilal','Cars','SUVs'],['iPad','📲',90,'Nizwa','Asma','Electronics','iPads'],['Desktop computer','🖥️',100,'Sohar','Majid','Electronics','PC'],['Washing machine','🧺',45,'Muscat','Zainab','Home appliances','Washing machines'],['Small fridge','🧊',40,'Nizwa','Hamad','Home appliances','Fridges'],['Blender','🥤',7,'Sohar','Shamsa','Home appliances','Small appliances'],['PlayStation 5','🎮',150,'Muscat','Faisal','Video games','PlayStation 5'],['Video game disc','🎮',9,'Nizwa','Tariq','Video games','Games discs'],['Dumbbell set','🏋️',20,'Muscat','Yahya','Sports equipment','Fitness'],['Sports bike','🚲',35,'Nizwa','Salim','Sports equipment','Bikes'],['Cat','🐈',20,'Muscat','Amal','Animals','Cats'],['Lovebird pair','🦜',15,'Nizwa','Rashid','Animals','Birds'],['Goldfish','🐠',3,'Sohar','Dana','Animals','Fish'],['Goat','🐐',70,'Nizwa','Saif','Animals','Livestock'],['PlayStation 4','🕹️',70,'Sohar','Badr','Video games','PlayStation 4'],['iPhone','📱',130,'Muscat','Lina','Electronics','iPhones'],['Huawei phone','📱',55,'Sohar','Nasra','Electronics','Huawei'],['Computer monitor','🖥️',35,'Nizwa','Adil','Electronics','Monitors'],['Keyboard and mouse','⌨️',12,'Muscat','Jaber','Electronics','Computer accessories']].map(([n,e,v,l,o,c,s],k)=>({id:k+1,n,e,v,p:v*10,l,o,c,s}));
+let mine=[{n:'Books set',e:'📚',v:9,s:'Study books'},{n:'Camera',e:'📷',v:25,s:'Electronics'}],points=120,history=[],q='',loc='';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function say(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',2800)}
+function show(h){app.innerHTML=`<div class="langbar"><button class="lang" onclick="toggleLang()"></button></div>`+h;label();app.style.animation='none';app.offsetWidth;app.style.animation='';scrollTo(0,0)}
+function list(){const r=items.filter(i=>[i.n,i.c,i.s].map(x=>x+' '+(AR[x]||'')).join(' ').toLowerCase().includes(q.toLowerCase())&&(!loc||i.l==loc)&&(!cat||i.c==cat)&&(!sub||i.s==sub));
+$('#count').textContent=(sub||cat||'All items')+' ('+r.length+')';
+$('#list').innerHTML=r.map(i=>`<button class="card" onclick="detail(${i.id})"><div class="pic">${i.e}</div><b>${esc(i.n)}</b><br><small>${i.s}, ${i.l}</small><div class="price">${i.v} OMR</div><small>or ${i.p} pts</small></button>`).join('')||'<p>No items found. Try another search or location.</p>'}
+const pages={
+how(){show(`<button onclick="go('home')">‹ Back</button><h1>How to swap</h1>${[['List your item','Add its name, category and estimated value.'],['Find what you need','Search or browse the categories.'],['Send a swap request','Choose your item and check the price difference.'],['Chat and agree','Ask about the condition and agree on the details.'],['Exchange safely','Meet in a public place and check the item first.'],['Complete and rate','Mark the swap as completed and rate the other user.']].map(([a,b],k)=>`<div class="card step"><i>${k+1}</i><div><b>${a}</b><p>${b}</p></div></div>`).join('')}<div class="card"><b>Example</b><p>Your item is worth 9 OMR and the other item is worth 15 OMR. You pay the difference: 6 OMR.</p></div><button class="btn" onclick="go('add')">List your item</button><button class="btn b" onclick="go('home')">Browse items</button>`)},
+home(){show(`<div class="brand">${LOGO}<h1>Moqayadha</h1></div><div class="card hero"><div><b>Swap it. Buy it. Redeem it.</b><br>Give unused items a new purpose.</div><div class="pts">${points}<span>points</span></div></div>
+<input aria-label="Search items" placeholder="Search items" value="${esc(q)}" oninput="q=this.value;list()">
+<select aria-label="Location" onchange="loc=this.value;list()"><option value="">All locations</option>${['Nizwa','Muscat','Sohar'].map(x=>`<option value="${x}" ${x==loc?'selected':''}>${x}</option>`).join('')}</select><button class="btn howbtn" onclick="pages.how()">❓ How to swap</button><h2>Categories</h2><div class="cats">${Object.entries(CATS).map(([c,[e]])=>`<button class="${c==cat?'on':''}" aria-pressed="${c==cat}" onclick="pick('${c}')"><span>${e}</span>${c}</button>`).join('')}</div>${cat?`<div class="chips">${['',...CATS[cat][1]].map((s,k)=>`<button class="${s==sub?'on':''}" onclick="sub=k_(${k});pages.home()">${s||'All'}</button>`).join('')}</div>`:''}<h2 id="count"></h2><div class="grid" id="list"></div>`);list()},
+add(){show(`<h1>List an item</h1><div class="card"><select id="ac" aria-label="Category">${Object.entries(CATS).map(([c,[e,s]])=>`<optgroup label="${c}">${s.map(x=>`<option value="${c}|${x}">${x}</option>`).join('')}</optgroup>`).join('')}</select><input id="an" placeholder="Item name" maxlength="40"><input id="av" type="number" min="1" placeholder="Estimated value (OMR)"><button class="btn" onclick="addItem()">Add to my items</button></div><h2>My items</h2>${mine.map(m=>`<div class="card">${m.e} ${esc(m.n)}: ${m.v} OMR<br><small>${m.s||'Books'}</small></div>`).join('')||'<p>Add your first item to start swapping.</p>'}`)},
+activity(){show(`<h1>My activity</h1>${history.map((h,k)=>`<div class="card"><b>${esc(h.t)}</b><br><small>${h.s}</small>${h.done?(h.r?`<p>Your rating: ${'★'.repeat(h.r)}</p>`:`<p>Rate ${h.o}:</p><div>${[1,2,3,4,5].map(n=>`<button aria-label="${n} stars" onclick="history[${k}].r=${n};pages.activity()">${n}★</button> `).join('')}</div>`):`<button class="btn" onclick="history[${k}].done=true;history[${k}].s='Completed';pages.activity()">Mark as completed</button>`}</div>`).join('')||'<p>No activity yet. Pick an item on the Home page.</p>'}`)},
+chat(){show(`<h1>Messages</h1>${Object.entries(chats).map(([o,c])=>`<button class="card row" onclick="thread('${o}')"><b>${o}</b><br><small>${esc(c.about)}</small><br>${esc(c.m.length?c.m[c.m.length-1].t:'No messages yet')}</button>`).join('')||'<p>No chats yet. Open an item and tap Message to contact its owner.</p>'}`)},
+help(){show(`<h1>Safety and support</h1><div class="card"><h2>🎧 Support team</h2>${[['🛠️','Technical support','App and account problems'],['🛡️','Safety team','Reports and suspicious listings'],['🤝','Dispute team','Problems between users']].map(([e,n,d])=>`<button class="member" onclick="openChat('${n}')"><span>${e}</span><div><b>${n}</b><small>${d}</small></div><em>Chat</em></button>`).join('')}</div><div class="card"><h2>🛡️ Phone verification</h2><input id="ph" type="tel" placeholder="Phone number"><button class="btn" onclick="say($('#ph').value.replace(/\\D/g,'').length>=8?'Demo only: no code was sent':'Enter at least 8 digits')">Verify</button></div>
+<div class="card"><h2>💬 Report or contact support</h2><select aria-label="Topic"><option>Report a problem</option><option>Dispute with a user</option><option>General question</option></select><textarea id="rp" rows="4" placeholder="Describe what happened"></textarea><button class="btn b" onclick="if($('#rp').value.trim()){$('#rp').value='';say('Demo only: your message was not sent')}else say('Write a short description first')">Submit</button></div>`)}};
+function detail(id){const i=items.find(x=>x.id==id);show(`<button onclick="pages.home()">‹ Back</button><div class="card"><div class="pic big">${i.e}</div><h1>${i.n}</h1><small>${i.c} / ${i.s}</small><br>📍 ${i.l}<br>Owner: ${i.o}<br><b>${i.v} OMR or ${i.p} points</b></div>
+<button class="btn msgbtn" onclick="openChat('${i.o}','${i.id}')">💬 Message ${i.o}</button>
+<div class="card"><h2>🔄 Swap</h2>${mine.length?`<select id="sw" aria-label="Your item" onchange="diff(${i.v})">${mine.map((m,k)=>`<option value="${k}">${esc(m.n)} (${m.v} OMR)</option>`).join('')}</select><p id="df"></p><button class="btn" onclick="act(${id},'swap')">Send swap request</button>`:'<p>Add an item first to swap.</p>'}</div>
+<button class="btn b" onclick="act(${id},'buy')">💵 Buy for ${i.v} OMR</button><button class="btn" onclick="act(${id},'points')">⭐ Redeem ${i.p} points</button><p><small>Fees or commission may apply to payments.</small></p>${NOTES[i.c]?`<div class="card">⚠️ ${NOTES[i.c]}</div>`:''}`);if(mine.length)diff(i.v)}
+function diff(v){const d=v-mine[$('#sw').value].v;$('#df').textContent=d>0?`You pay the difference: ${d} OMR`:d<0?`The owner pays you the difference: ${-d} OMR`:'Equal value: no payment needed'}
+function act(id,type){const i=items.find(x=>x.id==id);if(type=='points'){if(points<i.p)return say(`You need ${i.p-points} more points`);points-=i.p}
+const t=type=='swap'?`Swap: ${mine[$('#sw').value].n} for ${i.n}`:type=='buy'?`Purchase: ${i.n}`:`Redeemed: ${i.n}`;
+history.unshift({t,o:i.o,s:'Pending (demo)'});if(type!='swap')items=items.filter(x=>x!=i);go('activity');say('Request saved in this demo')}
+function addItem(){const n=$('#an').value.trim(),v=+$('#av').value;if(!n||!(v>0))return say('Enter a name and a value above zero');const [c,s]=$('#ac').value.split('|');mine.push({n,v,e:CATS[c][0],s});pages.add();say('Item added')}
+function openChat(o,id){const i=items.find(x=>x.id==id);chats[o]=chats[o]||{about:'',m:[]};if(i)chats[o].about=i.n;go('chat');thread(o)}
+function thread(o){const c=chats[o];show(`<button onclick="go('chat')">‹ All chats</button><h1>${o}</h1><small>${/team|support/.test(o)?'Moqayadha support':'About: '+esc(c.about)}</small><div class="thread">${c.m.map(x=>`<div class="bubble" dir="auto"><bdi data-no>${esc(x.t)}</bdi><span>${x.at}</span></div>`).join('')||'<p>Write your first message to start the conversation.</p>'}</div><div class="chips">${(/team|support/.test(o)?['I need help with my account','I want to report a listing','I have a problem with a user']:['Is this still available?','Would you like to swap?','Where can we meet?']).map(t=>`<button onclick="$('#mt').value=this.textContent;$('#mt').focus()">${t}</button>`).join('')}</div><form class="send" onsubmit="sendMsg('${o}');return false"><input id="mt" aria-label="Message" placeholder="Write a message" maxlength="300" autocomplete="off"><button class="btn">Send</button></form><small>Demo chat: messages are not delivered.</small>`)}
+function sendMsg(o){const t=$('#mt').value.trim();if(!t)return;chats[o].m.push({t,at:new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})});thread(o);scrollTo(0,document.body.scrollHeight)}
+function pick(c){cat=cat==c?'':c;sub='';pages.home()}
+function k_(k){return k?CATS[cat][1][k-1]:''}
+function go(p){$('#nav').innerHTML=[['home','🏠','Home'],['add','➕','List item'],['chat','💬','Chats'],['activity','📋','Activity'],['help','🛡️','Support']].map(([k,e,l])=>`<button class="${k==p?'on':''}" onclick="go('${k}')"><span>${e}</span>${l}</button>`).join('');pages[p]()}
+const AR=Object.fromEntries(`Moqayadha=مقايضة
+Swap it. Buy it. Redeem it.=بدّل. اشترِ. استخدم نقاطك.
+Get started=ابدأ
+Swap, buy or redeem=بدّل أو اشترِ أو استخدم نقاطك
+Three ways to get the items you need.=ثلاث طرق للحصول على ما تحتاجه.
+Chat and rate=راسل وقيّم
+Message owners, report problems and rate users after an exchange.=راسل أصحاب الأغراض، وأبلغ عن المشاكل، وقيّم المستخدمين بعد التبادل.
+Give items a new life=أعطِ أغراضك حياة جديدة
+Something you no longer use may help someone else.=ما لا تستخدمه قد يفيد شخصًا آخر.
+Next=التالي
+Start now=ابدأ الآن
+Skip=تخطي
+Give unused items a new purpose.=استفد من أغراضك غير المستخدمة.
+points=نقطة
+pts=نقطة
+Search items=ابحث عن غرض
+Search=بحث
+Location=الموقع
+All locations=كل المواقع
+Nizwa=نزوى
+Muscat=مسقط
+Sohar=صحار
+Categories=الأقسام
+All items=كل الأغراض
+All=الكل
+No items found. Try another search or location.=لا توجد نتائج. جرّب بحثًا أو موقعًا آخر.
+or=أو
+OMR=ر.ع
+Cars=سيارات
+Sedans=سيارات صالون
+SUVs=دفع رباعي
+Electronics=إلكترونيات
+iPhones=آيفون
+Android=أندرويد
+Huawei=هواوي
+iPads=آيباد
+PC=كمبيوتر مكتبي
+Laptops=لابتوبات
+Monitors=شاشات مونيتر
+Computer accessories=إكسسوارات الكمبيوتر
+TVs=تلفزيونات
+Audio=صوتيات
+Home appliances=أجهزة منزلية
+Washing machines=غسالات
+Fridges=ثلاجات
+Small appliances=أجهزة صغيرة
+Video games=ألعاب فيديو
+PlayStation 5=بلايستيشن 5
+PlayStation 4=بلايستيشن 4
+Games discs=أقراص ألعاب
+Toys and games=ألعاب
+Toys=ألعاب أطفال
+Board games=ألعاب جماعية
+Sports equipment=معدات رياضية
+Balls=كرات
+Fitness=لياقة
+Bikes=دراجات
+Clothing=ملابس
+Clothes=أزياء
+Bags=حقائب
+Shoes=أحذية
+Animals=حيوانات
+Cats=قطط
+Birds=طيور
+Fish=أسماك
+Livestock=مواشي
+Books=كتب
+Study books=كتب دراسية
+Novels=روايات
+Children’s books=كتب أطفال
+Home items=أغراض منزلية
+Furniture=أثاث
+Kitchen=أدوات المطبخ
+Decor=ديكور
+Hobbies=هوايات
+Android phone=هاتف أندرويد
+Laptop=لابتوب
+Smart TV=تلفزيون ذكي
+Headphones=سماعات
+Programming textbook=كتاب برمجة
+Novel collection=مجموعة روايات
+Story books=كتب قصص
+Office chair=كرسي مكتب
+Cooking pot set=طقم قدور
+Table lamp=مصباح طاولة
+Backpack=حقيبة ظهر
+Sneakers=حذاء رياضي
+Winter jacket=جاكيت شتوي
+Building blocks=مكعبات تركيب
+Board game=لعبة جماعية
+Football=كرة قدم
+Painting set=أدوات رسم
+Family sedan=سيارة عائلية
+Used SUV=دفع رباعي مستعمل
+iPad=آيباد
+Desktop computer=جهاز كمبيوتر
+Washing machine=غسالة
+Small fridge=ثلاجة صغيرة
+Blender=خلاط
+Video game disc=قرص لعبة
+Dumbbell set=طقم أوزان
+Sports bike=دراجة رياضية
+Cat=قط
+Lovebird pair=زوج طيور الحب
+Goldfish=سمكة ذهبية
+Goat=ماعز
+iPhone=آيفون
+Huawei phone=هاتف هواوي
+Computer monitor=شاشة كمبيوتر
+Keyboard and mouse=لوحة مفاتيح وفأرة
+Books set=مجموعة كتب
+Camera=كاميرا
+Sara=سارة
+Ahmed=أحمد
+Salim=سالم
+Maryam=مريم
+Noor=نور
+Huda=هدى
+Ali=علي
+Khalid=خالد
+Fatma=فاطمة
+Aisha=عائشة
+Reem=ريم
+Omar=عمر
+Mona=منى
+Hamed=حامد
+Said=سعيد
+Yousef=يوسف
+Layla=ليلى
+Nasser=ناصر
+Hilal=هلال
+Asma=أسماء
+Majid=ماجد
+Zainab=زينب
+Hamad=حمد
+Shamsa=شمسة
+Faisal=فيصل
+Tariq=طارق
+Yahya=يحيى
+Amal=أمل
+Rashid=راشد
+Dana=دانة
+Saif=سيف
+Badr=بدر
+Lina=لينا
+Nasra=نصرا
+Adil=عادل
+Jaber=جابر
+Home=الرئيسية
+List item=أضف غرضًا
+Chats=المحادثات
+Activity=نشاطي
+Support=الدعم
+Back=رجوع
+Owner:=المالك:
+Message=راسل
+Swap=تبادل
+Your item=غرضك
+Send swap request=أرسل طلب التبادل
+Add an item first to swap.=أضف غرضًا أولًا للتبادل.
+Buy for=اشترِ بـ
+Redeem=استبدل بـ
+Fees or commission may apply to payments.=قد تُطبق رسوم أو عمولة على المدفوعات.
+Check the car and complete ownership transfer through official procedures.=افحص السيارة وأكمل نقل الملكية بالإجراءات الرسمية.
+Only legally owned pets and livestock are allowed. No protected wildlife. Check health records and make sure the new owner can care for the animal.=يُسمح فقط بالحيوانات الأليفة والمواشي المملوكة قانونيًا. يُمنع عرض الحياة البرية المحمية. راجع السجل الصحي وتأكد أن المالك الجديد قادر على رعايته.
+List an item=أضف إعلانًا
+Category=القسم
+Item name=اسم الغرض
+Estimated value (OMR)=القيمة التقديرية (ر.ع)
+Add to my items=أضف إلى أغراضي
+My items=أغراضي
+Add your first item to start swapping.=أضف غرضك الأول لتبدأ التبادل.
+My activity=نشاطي
+Mark as completed=تحديد كمكتمل
+Completed=مكتمل
+Pending (demo)=قيد الانتظار (تجريبي)
+Your rating:=تقييمك:
+Rate=قيّم
+stars=نجوم
+Purchase:=شراء:
+Redeemed:=استبدال:
+Swap:=تبادل:
+for=مقابل
+No activity yet. Pick an item on the Home page.=لا يوجد نشاط بعد. اختر غرضًا من الرئيسية.
+Safety and support=الأمان والدعم
+Support team=فريق الدعم
+Technical support=الدعم الفني
+App and account problems=مشاكل التطبيق والحساب
+Safety team=فريق الأمان
+Reports and suspicious listings=البلاغات والإعلانات المشبوهة
+Dispute team=فريق حل النزاعات
+Problems between users=المشاكل بين المستخدمين
+Chat=محادثة
+Phone verification=التحقق بالهاتف
+Phone number=رقم الهاتف
+Verify=تحقق
+Report or contact support=أبلغ أو تواصل مع الدعم
+Topic=الموضوع
+Report a problem=الإبلاغ عن مشكلة
+Dispute with a user=خلاف مع مستخدم
+General question=سؤال عام
+Describe what happened=اشرح ما حدث
+Submit=إرسال
+Messages=الرسائل
+No messages yet=لا توجد رسائل بعد
+No chats yet. Open an item and tap Message to contact its owner.=لا توجد محادثات. افتح غرضًا واضغط «راسل» للتواصل مع صاحبه.
+All chats=كل المحادثات
+About:=بخصوص:
+Moqayadha support=دعم مقايضة
+Write your first message to start the conversation.=اكتب رسالتك الأولى لبدء المحادثة.
+I need help with my account=أحتاج مساعدة في حسابي
+I want to report a listing=أريد الإبلاغ عن إعلان
+I have a problem with a user=لدي مشكلة مع مستخدم
+Is this still available?=هل ما زال متاحًا؟
+Would you like to swap?=هل ترغب بالتبادل؟
+Where can we meet?=أين يمكننا أن نلتقي؟
+Write a message=اكتب رسالة
+Send=إرسال
+Demo chat: messages are not delivered.=محادثة تجريبية: الرسائل لا تصل.
+Demo only: no code was sent=تجريبي فقط: لم يُرسل رمز
+Enter at least 8 digits=أدخل 8 أرقام على الأقل
+Demo only: your message was not sent=تجريبي فقط: لم تُرسل رسالتك
+Write a short description first=اكتب وصفًا قصيرًا أولًا
+Request saved in this demo=حُفظ الطلب في النسخة التجريبية
+Enter a name and a value above zero=أدخل اسمًا وقيمة أكبر من صفر
+Item added=تمت إضافة الغرض
+Equal value: no payment needed=القيمة متساوية: لا حاجة للدفع
+You pay the difference:=تدفع الفرق:
+The owner pays you the difference:=يدفع لك المالك الفرق:
+How to swap=كيف تقايض
+List your item=أضف غرضك
+Add its name, category and estimated value.=أضف اسمه وقسمه وقيمته التقديرية.
+Find what you need=ابحث عما تحتاجه
+Search or browse the categories.=استخدم البحث أو تصفح الأقسام.
+Send a swap request=أرسل طلب تبادل
+Choose your item and check the price difference.=اختر غرضك وراجع فرق القيمة.
+Chat and agree=تحادثوا واتفقوا
+Ask about the condition and agree on the details.=اسأل عن حالة الغرض واتفقوا على التفاصيل.
+Exchange safely=تبادل بأمان
+Meet in a public place and check the item first.=التقوا في مكان عام وافحص الغرض أولًا.
+Complete and rate=أكمل وقيّم
+Mark the swap as completed and rate the other user.=حدد التبادل كمكتمل وقيّم الطرف الآخر.
+Example=مثال
+Your item is worth 9 OMR and the other item is worth 15 OMR. You pay the difference: 6 OMR.=قيمة غرضك 9 ر.ع وقيمة الغرض الآخر 15 ر.ع، فتدفع الفرق: 6 ر.ع.
+Browse items=تصفح الأغراض
+AM=ص
+PM=م`.split('\n').map(l=>{const k=l.indexOf('=');return[l.slice(0,k),l.slice(k+1)]}));
+const KEYS=Object.keys(AR).sort((a,b)=>b.length-a.length);
+const RX=new RegExp('(?<![A-Za-z])('+KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
+let lang='en';
+function ar(s){return s.replace(/You need (\d+) more points/,'تحتاج $1 نقطة إضافية').replace(/Redeem (\d+) points/,'استبدل بـ $1 نقطة').replace(RX,m=>AR[m])}
+function put(o,key,val,set){o._s=o._s||{};let r=o._s[key];if(!r||r.out!==val)r=o._s[key]={en:val};r.out=lang=='ar'?ar(r.en):r.en;if(r.out!==val)set(r.out)}
+function tr(n){if(n.nodeType==3){if(!n.parentElement||!n.parentElement.closest('[data-no],textarea,.lang'))put(n,'t',n.nodeValue,v=>n.nodeValue=v)}else if(n.nodeType==1){for(const a of ['placeholder','aria-label','label'])if(n.hasAttribute(a))put(n,a,n.getAttribute(a),v=>n.setAttribute(a,v));n.childNodes.forEach(tr)}}
+function label(){const b=$('.lang');if(b)b.textContent=lang=='en'?'🌐 العربية':'🌐 English'}
+function toggleLang(){lang=lang=='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';['#app','#nav','#msg'].forEach(s=>tr($(s)));label()}
+const watch=new MutationObserver(list=>list.forEach(m=>m.type=='characterData'?tr(m.target):m.addedNodes.forEach(tr)));
+['#app','#nav','#msg'].forEach(s=>watch.observe($(s),{childList:true,subtree:true,characterData:true}));
+welcome(-1);
+</script></body></html>
